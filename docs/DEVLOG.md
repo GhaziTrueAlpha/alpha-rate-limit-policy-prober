@@ -6,3 +6,6 @@
 ## v0.4.0 — 2020-09-01
 - tighten rate-probe: add local threaded lab server with rate-limit response headers implementation notes in...
 
+## v0.6.0 — 2021-05-10
+- summarize rate-probe: add request collector and print local lab status sequence implementation notes in DEVLOG
+
