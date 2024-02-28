@@ -2,6 +2,9 @@
 """Probe rate-limit behavior against a bundled local lab server or an authorized endpoint."""
 import argparse
 
+from probe.client import collect_observations
+from probe.lab_server import LabServer
+
 
 def build_parser():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -29,8 +32,12 @@ def main(argv=None):
         parser.error("--delay cannot be negative")
     if not args.url and (args.limit < 1 or args.window <= 0):
         parser.error("--limit must be >= 1 and --window must be positive")
-    target = args.url or "bundled-local-lab"
-    print(f"configuration ready: target={target} budget={args.max_requests} attempts={args.attempts}")
+    if args.url:
+        observations = collect_observations(args.url, max_requests=args.max_requests, delay=args.delay)
+    else:
+        with LabServer(limit=args.limit, window_seconds=args.window) as lab:
+            observations = collect_observations(lab.url, max_requests=args.max_requests, delay=args.delay)
+    print("statuses:", " ".join(str(item["status"]) for item in observations))
     return 0
 
 
