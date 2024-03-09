@@ -9,3 +9,6 @@
 ## v0.6.0 — 2021-05-10
 - summarize rate-probe: add request collector and print local lab status sequence implementation notes in DEVLOG
 
+## v0.8.0 — 2024-03-09
+- outline rate-probe: add rate-limit policy inference from collected observations implementation notes in DEVLOG
+
