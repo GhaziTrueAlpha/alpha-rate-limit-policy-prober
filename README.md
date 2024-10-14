@@ -4,15 +4,15 @@
 
 **Stack:** Cyber Security - Bypassing
 
-**Status:** v0.10.0 development checkpoint (2024-04-22)
+**Status:** v0.12.0 development checkpoint (2024-10-14)
 
 ## Recent checkpoints
-- v0.5.0 (2021-05-07): rate-probe: add local threaded lab server with rate-limit response headers
-- v0.6.0 (2021-05-10): summarize rate-probe: add request collector and print local lab status sequence implementation notes in DEVLOG
 - v0.7.0 (2024-02-28): rate-probe: add request collector and print local lab status sequence
 - v0.8.0 (2024-03-09): outline rate-probe: add rate-limit policy inference from collected observations implementation notes in DEVLOG
 - v0.9.0 (2024-04-15): rate-probe: add rate-limit policy inference from collected observations
 - v0.10.0 (2024-04-22): prepare rate-probe: add seeded jittered retry scheduler and print plan as JSON implementation notes in DEVLOG
+- v0.11.0 (2024-10-09): rate-probe: add seeded jittered retry scheduler and print plan as JSON
+- v0.12.0 (2024-10-14): polish rate-probe: add Markdown and JSON report renderer for policy and retry plan implementation notes in...
 
 ## Next milestone
-- v0.11.0: rate-probe: add seeded jittered retry scheduler and print plan as JSON
+- v0.13.0: rate-probe: add Markdown and JSON report renderer for policy and retry plan

@@ -15,3 +15,6 @@
 ## v0.10.0 — 2024-04-22
 - prepare rate-probe: add seeded jittered retry scheduler and print plan as JSON implementation notes in DEVLOG
 
+## v0.12.0 — 2024-10-14
+- polish rate-probe: add Markdown and JSON report renderer for policy and retry plan implementation notes in...
+
