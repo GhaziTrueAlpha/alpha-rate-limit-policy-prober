@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Probe rate-limit behavior against a bundled local lab server or an authorized endpoint."""
 import argparse
-import json
+import sys
+from pathlib import Path
 
 from probe.client import collect_observations
 from probe.infer import infer_policy
 from probe.lab_server import LabServer
+from probe.report import render_report
 from probe.scheduler import build_retry_schedule
 
 
@@ -42,7 +44,11 @@ def main(argv=None):
             observations = collect_observations(lab.url, max_requests=args.max_requests, delay=args.delay)
     policy = infer_policy(observations)
     schedule = build_retry_schedule(attempts=args.attempts, base_delay=args.base_delay, cap=args.cap, retry_after=policy["retry_after_seconds"], jitter=args.jitter, seed=args.seed)
-    print(json.dumps({"policy": policy, "retry_schedule": schedule}, indent=2, sort_keys=True))
+    text = render_report(policy, schedule, args.format)
+    if args.output:
+        Path(args.output).write_text(text, encoding="utf-8")
+    else:
+        sys.stdout.write(text)
     return 0
 
 
