@@ -18,3 +18,6 @@
 ## v0.12.0 — 2024-10-14
 - polish rate-probe: add Markdown and JSON report renderer for policy and retry plan implementation notes in...
 
+## v0.15.0 — 2025-12-22
+- record rate-probe: add unit tests for token bucket and policy inference implementation notes in DEVLOG
+
