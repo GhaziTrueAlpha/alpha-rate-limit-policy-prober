@@ -21,3 +21,6 @@
 ## v0.15.0 — 2025-12-22
 - record rate-probe: add unit tests for token bucket and policy inference implementation notes in DEVLOG
 
+## v0.16.0 — 2025-12-30
+- review rate-probe: add unit tests for token bucket and policy inference implementation notes in DEVLOG
+
