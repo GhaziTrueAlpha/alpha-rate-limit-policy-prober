@@ -24,3 +24,6 @@
 ## v0.16.0 — 2025-12-30
 - review rate-probe: add unit tests for token bucket and policy inference implementation notes in DEVLOG
 
+## v0.19.0 — 2026-10-27
+- outline rate-probe: harden Retry-After date parsing and positive-header inference implementation notes in...
+
