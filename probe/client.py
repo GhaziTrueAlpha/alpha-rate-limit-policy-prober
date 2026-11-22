@@ -1,14 +1,26 @@
 import urllib.error
 import urllib.request
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 
 
 def parse_retry_after(value):
     if value is None:
         return None
+    text = str(value).strip()
+    if not text:
+        return None
     try:
-        seconds = float(str(value).strip())
+        seconds = float(text)
         return seconds if seconds >= 0 else None
     except ValueError:
+        pass
+    try:
+        when = parsedate_to_datetime(text)
+        if when.tzinfo is None:
+            when = when.replace(tzinfo=timezone.utc)
+        return max(0.0, (when - datetime.now(timezone.utc)).total_seconds())
+    except (TypeError, ValueError, OverflowError):
         return None
 
 
