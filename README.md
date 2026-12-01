@@ -4,15 +4,15 @@
 
 **Stack:** Cyber Security - Bypassing
 
-**Status:** v0.19.0 development checkpoint (2026-10-27)
+**Status:** v0.21.0 development checkpoint (2026-12-01)
 
 ## Recent checkpoints
-- v0.14.0 (2025-12-16): rate-probe: integrate reporting, format selection, and output files into CLI
-- v0.15.0 (2025-12-22): record rate-probe: add unit tests for token bucket and policy inference implementation notes in DEVLOG
 - v0.16.0 (2025-12-30): review rate-probe: add unit tests for token bucket and policy inference implementation notes in DEVLOG
 - v0.17.0 (2026-09-04): rate-probe: add unit tests for token bucket and policy inference
 - v0.18.0 (2026-10-24): rate-probe: add scheduler invariants and local lab integration tests
 - v0.19.0 (2026-10-27): outline rate-probe: harden Retry-After date parsing and positive-header inference implementation notes in...
+- v0.20.0 (2026-11-22): rate-probe: harden Retry-After date parsing and positive-header inference
+- v0.21.0 (2026-12-01): outline rate-probe: finalize CLI error handling and add end-to-end local-lab tests implementation notes in...
 
 ## Next milestone
-- v0.20.0: rate-probe: harden Retry-After date parsing and positive-header inference
+- v1.0.0: rate-probe: finalize CLI error handling and add end-to-end local-lab tests

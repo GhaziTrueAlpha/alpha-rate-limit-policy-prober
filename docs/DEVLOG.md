@@ -27,3 +27,6 @@
 ## v0.19.0 — 2026-10-27
 - outline rate-probe: harden Retry-After date parsing and positive-header inference implementation notes in...
 
+## v0.21.0 — 2026-12-01
+- outline rate-probe: finalize CLI error handling and add end-to-end local-lab tests implementation notes in...
+
