@@ -37,16 +37,24 @@ def main(argv=None):
         parser.error("--delay cannot be negative")
     if not args.url and (args.limit < 1 or args.window <= 0):
         parser.error("--limit must be >= 1 and --window must be positive")
-    if args.url:
-        observations = collect_observations(args.url, max_requests=args.max_requests, delay=args.delay)
-    else:
-        with LabServer(limit=args.limit, window_seconds=args.window) as lab:
-            observations = collect_observations(lab.url, max_requests=args.max_requests, delay=args.delay)
-    policy = infer_policy(observations)
-    schedule = build_retry_schedule(attempts=args.attempts, base_delay=args.base_delay, cap=args.cap, retry_after=policy["retry_after_seconds"], jitter=args.jitter, seed=args.seed)
+    try:
+        if args.url:
+            observations = collect_observations(args.url, max_requests=args.max_requests, delay=args.delay)
+        else:
+            with LabServer(limit=args.limit, window_seconds=args.window) as lab:
+                observations = collect_observations(lab.url, max_requests=args.max_requests, delay=args.delay)
+        policy = infer_policy(observations)
+        schedule = build_retry_schedule(attempts=args.attempts, base_delay=args.base_delay, cap=args.cap, retry_after=policy["retry_after_seconds"], jitter=args.jitter, seed=args.seed)
+    except (ValueError, RuntimeError, OSError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
     text = render_report(policy, schedule, args.format)
     if args.output:
-        Path(args.output).write_text(text, encoding="utf-8")
+        try:
+            Path(args.output).write_text(text, encoding="utf-8")
+        except OSError as exc:
+            print(f"error: cannot write report {args.output}: {exc}", file=sys.stderr)
+            return 2
     else:
         sys.stdout.write(text)
     return 0
